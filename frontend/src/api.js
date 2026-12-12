@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-export const api = axios.create({ baseURL: `http://${window.location.hostname}:5000/api` });
+export const api = axios.create({
+  baseURL: process.env.REACT_APP_API_URL || `http://${window.location.hostname}:5000/api`,
+});
 
 api.interceptors.request.use((cfg) => {
   const token = localStorage.getItem('token');
